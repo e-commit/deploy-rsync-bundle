@@ -453,10 +453,10 @@ class DeployRsyncCommandTest extends TestCase
 
     protected function createCommandTester(array $config, array $expectedCommand, bool $isSuccessful): CommandTester
     {
-        $command = $this->getMockBuilder(DeployRsyncCommand::class) // @phpstan-ignore-line
+        $command = $this->getMockBuilder(DeployRsyncCommand::class)
             ->setConstructorArgs([$config['environments'], $config['rsync'], '/local/path'])
             ->onlyMethods(['createProcess'])
-            ->getMock();
+            ->getMock(); // @phpstan-ignore-line
 
         if (\count($expectedCommand) > 0) {
             $command->expects($this->once())->method('createProcess')->with($expectedCommand)->willReturnCallback(function ($command) use ($isSuccessful) { // @phpstan-ignore-line

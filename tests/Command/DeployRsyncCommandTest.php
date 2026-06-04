@@ -27,6 +27,8 @@ use Symfony\Component\Process\Process;
 class DeployRsyncCommandTest extends TestCase
 {
     /**
+     * @param string[] $expectedCommand
+     *
      * @dataProvider getTestSuccessProvider
      */
     public function testSuccess(string $environment, array $expectedCommand): void
@@ -41,9 +43,9 @@ class DeployRsyncCommandTest extends TestCase
     }
 
     /**
-     * @return \Generator<array-key, array{0: string, 1: string[]}, void, void>
+     * @return iterable<array{0: string, 1: string[]}>
      */
-    public static function getTestSuccessProvider(): \Generator
+    public static function getTestSuccessProvider(): iterable
     {
         yield ['env1', [
             'rsync',
@@ -85,6 +87,8 @@ class DeployRsyncCommandTest extends TestCase
     }
 
     /**
+     * @param string[] $expectedCommand
+     *
      * @dataProvider getTestSuccessGoProvider
      */
     public function testSuccessGo(string $environment, array $expectedCommand): void
@@ -100,9 +104,9 @@ class DeployRsyncCommandTest extends TestCase
     }
 
     /**
-     * @return \Generator<array-key, array{0: string, 1: string[]}, void, void>
+     * @return iterable<array{0: string, 1: string[]}>
      */
-    public static function getTestSuccessGoProvider(): \Generator
+    public static function getTestSuccessGoProvider(): iterable
     {
         yield ['env1', [
             'rsync',
@@ -153,6 +157,8 @@ class DeployRsyncCommandTest extends TestCase
     }
 
     /**
+     * @param string[] $expectedCommand
+     *
      * @dataProvider getTestSuccessWithoutIgnoreFileProvider
      */
     public function testSuccessWithoutIgnoreFile(string $environment, array $expectedCommand): void
@@ -170,9 +176,9 @@ class DeployRsyncCommandTest extends TestCase
     }
 
     /**
-     * @return \Generator<array-key, array{0: string, 1: string[]}, void, void>
+     * @return iterable<array{0: string, 1: string[]}>
      */
-    public static function getTestSuccessWithoutIgnoreFileProvider(): \Generator
+    public static function getTestSuccessWithoutIgnoreFileProvider(): iterable
     {
         yield ['env1', [
             'rsync',
@@ -225,6 +231,8 @@ class DeployRsyncCommandTest extends TestCase
     }
 
     /**
+     * @param string[] $expectedCommand
+     *
      * @dataProvider getTestWithGlobalIgnoreFileAndWithEnvIgnoreFileProvider
      */
     public function testWithGlobalIgnoreFileAndWithEnvIgnoreFile(string $environment, array $expectedCommand): void
@@ -241,9 +249,9 @@ class DeployRsyncCommandTest extends TestCase
     }
 
     /**
-     * @return \Generator<array-key, array{0: string, 1: string[]}, void, void>
+     * @return iterable<array{0: string, 1: string[]}>
      */
-    public static function getTestWithGlobalIgnoreFileAndWithEnvIgnoreFileProvider(): \Generator
+    public static function getTestWithGlobalIgnoreFileAndWithEnvIgnoreFileProvider(): iterable
     {
         yield ['env1', [
             'rsync',
@@ -285,6 +293,8 @@ class DeployRsyncCommandTest extends TestCase
     }
 
     /**
+     * @param string[] $expectedCommand
+     *
      * @dataProvider getTestWithoutGlobalIgnoreFileAndWithEnvIgnoreFileProvider
      */
     public function testWithoutGlobalIgnoreFileAndWithEnvIgnoreFile(string $environment, array $expectedCommand): void
@@ -302,9 +312,9 @@ class DeployRsyncCommandTest extends TestCase
     }
 
     /**
-     * @return \Generator<array-key, array{0: string, 1: string[]}, void, void>
+     * @return iterable<array{0: string, 1: string[]}>
      */
-    public static function getTestWithoutGlobalIgnoreFileAndWithEnvIgnoreFileProvider(): \Generator
+    public static function getTestWithoutGlobalIgnoreFileAndWithEnvIgnoreFileProvider(): iterable
     {
         yield ['env1', [
             'rsync',
@@ -346,6 +356,8 @@ class DeployRsyncCommandTest extends TestCase
     }
 
     /**
+     * @param string[] $expectedCommand
+     *
      * @dataProvider getTestWithEnvRsyncOptionsProvider
      */
     public function testWithEnvRsyncOptions(string $environment, array $expectedCommand): void
@@ -365,9 +377,9 @@ class DeployRsyncCommandTest extends TestCase
     }
 
     /**
-     * @return \Generator<array-key, array{0: string, 1: string[]}, void, void>
+     * @return iterable<array{0: string, 1: string[]}>
      */
-    public static function getTestWithEnvRsyncOptionsProvider(): \Generator
+    public static function getTestWithEnvRsyncOptionsProvider(): iterable
     {
         yield ['env1', [
             'rsync',
@@ -439,6 +451,9 @@ class DeployRsyncCommandTest extends TestCase
         $this->assertSame($expected, $method->invokeArgs($command, [$dir]));
     }
 
+    /**
+     * @return array<array{string, string}>
+     */
     public static function getTestGetDirPathProvider(): array
     {
         return [
@@ -451,6 +466,10 @@ class DeployRsyncCommandTest extends TestCase
         ];
     }
 
+    /**
+     * @param array<mixed> $config
+     * @param string[]     $expectedCommand
+     */
     protected function createCommandTester(array $config, array $expectedCommand, bool $isSuccessful): CommandTester
     {
         $command = $this->getMockBuilder(DeployRsyncCommand::class)

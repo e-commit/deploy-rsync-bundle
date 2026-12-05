@@ -501,11 +501,7 @@ class DeployRsyncCommandTest extends TestCase
         $command->setName('ecommit:deploy-rsync');
 
         $application = new Application();
-        if (method_exists($application, 'addCommand')) {
-            $application->addCommand($command);
-        } else { // @legacy SF <= 7.4
-            $application->add($command);
-        }
+        $application->addCommand($command);
 
         return new CommandTester($application->find('ecommit:deploy-rsync'));
     }

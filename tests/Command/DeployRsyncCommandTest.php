@@ -15,6 +15,7 @@ namespace Ecommit\DeployRsyncBundle\Tests\Command;
 
 use Ecommit\DeployRsyncBundle\Command\DeployRsyncCommand;
 use Ecommit\DeployRsyncBundle\DependencyInjection\Configuration;
+use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 use Symfony\Component\Console\Application;
 use Symfony\Component\Console\Exception\RuntimeException;
@@ -28,9 +29,8 @@ class DeployRsyncCommandTest extends TestCase
 {
     /**
      * @param string[] $expectedCommand
-     *
-     * @dataProvider getTestSuccessProvider
      */
+    #[DataProvider('getTestSuccessProvider')]
     public function testSuccess(string $environment, array $expectedCommand): void
     {
         $commandTester = $this->createCommandTester($this->getDefaultConfig(), $expectedCommand, true);
@@ -88,9 +88,8 @@ class DeployRsyncCommandTest extends TestCase
 
     /**
      * @param string[] $expectedCommand
-     *
-     * @dataProvider getTestSuccessGoProvider
      */
+    #[DataProvider('getTestSuccessGoProvider')]
     public function testSuccessGo(string $environment, array $expectedCommand): void
     {
         $commandTester = $this->createCommandTester($this->getDefaultConfig(), $expectedCommand, true);
@@ -158,9 +157,8 @@ class DeployRsyncCommandTest extends TestCase
 
     /**
      * @param string[] $expectedCommand
-     *
-     * @dataProvider getTestSuccessWithoutIgnoreFileProvider
      */
+    #[DataProvider('getTestSuccessWithoutIgnoreFileProvider')]
     public function testSuccessWithoutIgnoreFile(string $environment, array $expectedCommand): void
     {
         $config = $this->getDefaultConfig();
@@ -232,9 +230,8 @@ class DeployRsyncCommandTest extends TestCase
 
     /**
      * @param string[] $expectedCommand
-     *
-     * @dataProvider getTestWithGlobalIgnoreFileAndWithEnvIgnoreFileProvider
      */
+    #[DataProvider('getTestWithGlobalIgnoreFileAndWithEnvIgnoreFileProvider')]
     public function testWithGlobalIgnoreFileAndWithEnvIgnoreFile(string $environment, array $expectedCommand): void
     {
         $config = $this->getDefaultConfig();
@@ -294,9 +291,8 @@ class DeployRsyncCommandTest extends TestCase
 
     /**
      * @param string[] $expectedCommand
-     *
-     * @dataProvider getTestWithoutGlobalIgnoreFileAndWithEnvIgnoreFileProvider
      */
+    #[DataProvider('getTestWithoutGlobalIgnoreFileAndWithEnvIgnoreFileProvider')]
     public function testWithoutGlobalIgnoreFileAndWithEnvIgnoreFile(string $environment, array $expectedCommand): void
     {
         $config = $this->getDefaultConfig();
@@ -357,9 +353,8 @@ class DeployRsyncCommandTest extends TestCase
 
     /**
      * @param string[] $expectedCommand
-     *
-     * @dataProvider getTestWithEnvRsyncOptionsProvider
      */
+    #[DataProvider('getTestWithEnvRsyncOptionsProvider')]
     public function testWithEnvRsyncOptions(string $environment, array $expectedCommand): void
     {
         $config = $this->getDefaultConfig();
@@ -439,9 +434,7 @@ class DeployRsyncCommandTest extends TestCase
         ]);
     }
 
-    /**
-     * @dataProvider getTestGetDirPathProvider
-     */
+    #[DataProvider('getTestGetDirPathProvider')]
     public function testGetDirPath(string $dir, string $expected): void
     {
         $class = new \ReflectionClass(DeployRsyncCommand::class);

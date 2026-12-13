@@ -11,8 +11,11 @@ The EcommitDeployRsyncBundle bundle (for Symfony) deploys your Symfony project w
 Install the bundle with Composer : In your project directory, execute the following command :
 
 ```bash
-$ composer require ecommit/deploy-rsync-bundle
+$ composer require e-commit/deploy-rsync-bundle
 ```
+
+> **_NOTE:_** Before version 2.3.0, this package was named `ecommit/deploy-rsync-bundle` (same code and PHP namespace):
+> replace it with `e-commit/deploy-rsync-bundle` in your `composer.json`.
 
 Enable the bundle in the `config/bundles.php` file for your project :
 

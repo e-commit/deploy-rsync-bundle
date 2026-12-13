@@ -1,5 +1,5 @@
 {
-    "name": "ecommit/deploy-rsync-bundle",
+    "name": "e-commit/deploy-rsync-bundle",
     "description": "Deploy Symfony project with Rsync",
     "keywords": ["symfony", "deploy", "rsync", "ssh", "symfony-bundle"],
     "type": "library",
@@ -30,6 +30,9 @@
         "symfony/framework-bundle": "^7.4|^8.1",
         "symfony/http-kernel": "^7.4|^8.1",
         "symfony/process": "^7.4|^8.1"
+    },
+    "replace": {
+        "ecommit/deploy-rsync-bundle": "self.version"
     },
     "require-dev": {
         "dg/bypass-finals": "^1.6",
